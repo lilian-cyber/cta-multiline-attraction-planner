@@ -1,12 +1,20 @@
 # AI Use Log
 
-Record one entry for each session in which an LLM was used.
+This project was designed and directed by me. I used an LLM as a coach,
+reviewer, and implementation assistant. The examples below summarize the main ways I used AI.
 
-## Entry template
+## Entry 1 — Conceptual coaching
 
-- Date:
-- What I asked the model to do:
-- What I kept:
-- What I changed:
-- Why I made those changes:
+I used the model to practice decomposing a real-world question into a clear
+programming problem: user inputs, data records, relationships, processing
+steps, and outputs. I made the final decisions about the project scope and
+requirements.
+
+## Entry 2 — Implementation assistance
+
+After confirming the design, I used the model to help write and test portions of the project code. I reviewed the suggestions, ran the tests, questioned assumptions, and requested revisions when the implementation did not match my intended design.
+
+## Entry 3 — Review and refinement
+
+I used the model to inspect real data, identify inconsistencies, compare design alternatives, and refine the project from an initial single-line idea into a multi-line CTA graph. The final architecture, scope, decisions, and submitted work remain my responsibility.
 

@@ -1,2 +1,2 @@
-"""CTA Red Line attraction planner package."""
+"""CTA multi-line attraction planner package."""
 

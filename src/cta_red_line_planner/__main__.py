@@ -3,7 +3,7 @@
 
 def main() -> None:
     """Print the current project status until the interface is implemented."""
-    print("CTA Red Line Attraction Planner")
+    print("CTA Multi-Line Attraction Planner")
     print("Interface TODO: add station and maximum-stop inputs.")
 
 
