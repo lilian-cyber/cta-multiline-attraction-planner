@@ -2,10 +2,10 @@
 
 ## Project status
 
-The core data-processing and routing pipeline is implemented. The current
-version loads all CTA rail lines, builds a shared station graph, uses BFS to
-find reachable stations, and finds attractions within 1,000 meters using the
-Haversine formula. The user interface is still being developed.
+The data-processing pipeline and interactive product interface are implemented.
+The current version loads all CTA rail lines, builds a shared station graph,
+uses BFS to find reachable stations, finds attractions within 1,000 meters
+using the Haversine formula, and visualizes the result on an interactive map.
 
 ## Goal
 
@@ -37,14 +37,31 @@ python -m pip install -e ".[dev]"
 PYTHONPATH=src python3 -m pytest -q
 ```
 
-## Planned interface
+## Interface
 
 ```bash
-PYTHONPATH=src python3 -m cta_red_line_planner
+python -m pip install -e ".[dev,app]"
+streamlit run src/cta_red_line_planner/app.py
 ```
 
-The interface is not implemented yet. This command currently runs the
-placeholder entry point and does not provide the final user interaction.
+The interface presents a product-style map called **Wander Chicago**. Users
+choose a starting station and maximum stop count in the Explore panel. The
+initial map shows the CTA lines and stations. After Explore, reachable stations
+are highlighted, nearby attractions appear as green diamond markers, and the
+results are grouped by station. Clicking a result card highlights its BFS
+station path and moves the exploration marker along that selected path.
+
+The UI is decomposed into three layers:
+
+```text
+Explore controls
+→ Python planning pipeline
+→ Map layers and result cards
+```
+
+The map separates the starting station, reachable stations, selected route, and
+nearby attractions visually so that the user can understand both the result
+and the route that produced it.
 
 ## Data
 

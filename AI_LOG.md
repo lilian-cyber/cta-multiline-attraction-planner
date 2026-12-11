@@ -18,3 +18,7 @@ After confirming the design, I used the model to help write and test portions of
 
 I used the model to inspect real data, identify inconsistencies, compare design alternatives, and refine the project from an initial single-line idea into a multi-line CTA graph. The final architecture, scope, decisions, and submitted work remain my responsibility.
 
+## Entry 4 — Interface decomposition and refinement
+
+I used the model to break the interface into separate responsibilities: Explore controls, the BFS planning result, map layers, result cards, and route feedback. I directed revisions to the map colors, station and attraction markers, legend, selected-route highlighting, and persistent exploration animation. I tested the interface after each revision and decided which features belonged in the final scope.
+

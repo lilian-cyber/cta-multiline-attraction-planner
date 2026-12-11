@@ -52,11 +52,22 @@ attraction information for each reachable area.
 - Why the choice affects correctness or performance: BFS explores stations in increasing number of edges, so the first discovered path to a station is a shortest-stop path in the unweighted MVP graph
 - Expected time complexity: BFS is O(V + E), where V is the number of stations and E is the number of adjacent connections. The straightforward attraction check is O(A * R), where A is the number of attractions and R is the number of reachable stations.
 
-## 5. Falsification line
+## 5. Interface decomposition
+
+The interface separates user intent, computation, and visual feedback:
+
+1. The Explore panel collects only the starting station and maximum stop count.
+2. The planning pipeline converts those values into reachable stations, one BFS path per station, and attraction groups.
+3. The initial map displays all CTA lines and stations so users can understand the network before searching.
+4. After Explore, the map distinguishes the starting station, reachable stations, and nearby attractions with separate marker styles and a legend.
+5. Each result card represents one reachable station. Clicking the card selects its stored BFS path, highlights that route on the map, and moves the visual exploration marker along the selected route.
+
+
+## 6. Falsification line
 
 For a test graph where a station is exactly k adjacent edges from the starting station, the system must include it when the maximum is k and exclude it when the maximum is k - 1. If this fails, the reachability result is incorrect.
 
-## 6. MVP limitations
+## 7. MVP limitations
 
 - The current core pipeline supports selecting one or more CTA rail lines.
 - The user does not need to select a line; the default search uses the combined CTA rail graph. Line selection is an internal configuration option.
