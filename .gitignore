@@ -4,5 +4,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .vscode/
-data/google_transit/
+*.egg-info/
+.agents/
+.claude/
 

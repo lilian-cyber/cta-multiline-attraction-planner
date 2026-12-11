@@ -28,7 +28,7 @@ CTA GTFS + OpenStreetMap data
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,app]"
 ```
 
 ## Run tests
@@ -40,7 +40,6 @@ PYTHONPATH=src python3 -m pytest -q
 ## Interface
 
 ```bash
-python -m pip install -e ".[dev,app]"
 streamlit run src/cta_red_line_planner/app.py
 ```
 
@@ -65,7 +64,8 @@ and the route that produced it.
 
 ## Data
 
-The repository expects these files:
+The repository expects the CTA GTFS files in `data/google_transit/` and the
+OpenStreetMap snapshot below:
 
 ```text
 data/google_transit/routes.txt
@@ -77,6 +77,13 @@ data/osm_chicago_pois.geojson
 
 The CTA files come from the [CTA GTFS developer resources](https://www.transitchicago.com/developers/gtfs/).
 The attraction snapshot was queried from [OpenStreetMap through Overpass Turbo](https://overpass-turbo.eu/).
+
+After downloading and extracting the CTA GTFS archive, place its four files in
+`data/google_transit/`. Then regenerate the normalized files with:
+
+```bash
+python -m cta_red_line_planner.export_normalized
+```
 
 To regenerate normalized CSV files:
 
